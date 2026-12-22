@@ -25,7 +25,7 @@
     body {
       margin: 0;
       min-height: 100vh;
-      padding: 16px;
+      padding: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -43,11 +43,11 @@
     header {
       background: var(--navy);
       color: #fff;
-      padding: 14px 20px;
+      padding: 14px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
     }
     .brand { font-weight: 800; font-size: 1rem; }
@@ -61,10 +61,10 @@
       color: #cbd5e1;
     }
     .step.active { background: var(--gold); color: var(--navy); }
-    .screen { display: none; padding: 26px 22px; }
+    .screen { display: none; padding: 22px 18px; }
     .screen.active { display: block; }
 
-    .hero { text-align: center; padding: 28px 8px; }
+    .hero { text-align: center; padding: 24px 8px; }
     .tag {
       display: inline-block;
       background: #eff6ff;
@@ -77,19 +77,19 @@
     }
     .hero h1 {
       margin: 0 0 12px;
-      font-size: clamp(1.85rem, 4.8vw, 2.75rem);
+      font-size: clamp(1.75rem, 4.8vw, 2.7rem);
       line-height: 1.2;
       font-weight: 900;
     }
     .hero p {
-      margin: 0 auto 20px;
+      margin: 0 auto 18px;
       max-width: 560px;
       color: var(--muted);
       line-height: 1.65;
     }
     .rule-box {
       max-width: 560px;
-      margin: 0 auto 24px;
+      margin: 0 auto 22px;
       text-align: left;
       background: #f8fafc;
       border: 1px solid var(--line);
@@ -103,8 +103,8 @@
     .btn {
       border: none;
       border-radius: 12px;
-      padding: 12px 18px;
-      font-size: 0.96rem;
+      padding: 11px 16px;
+      font-size: 0.94rem;
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.08s ease, background 0.15s ease;
@@ -122,10 +122,10 @@
       border: 1.5px solid #bfdbfe;
       color: var(--blue-dark);
       border-radius: 14px;
-      padding: 14px 16px;
+      padding: 13px 16px;
       text-align: center;
       font-weight: 800;
-      font-size: 1.05rem;
+      font-size: 1.03rem;
       margin-bottom: 12px;
     }
     .sync-bar {
@@ -137,69 +137,75 @@
     }
     .sync-bar input {
       flex: 1;
-      min-width: 220px;
+      min-width: 200px;
       padding: 9px 12px;
       border: 1px solid #cbd5e1;
       border-radius: 10px;
       font-size: 0.85rem;
     }
-    .row-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
-    .qr-status {
-      background: #f8fafc;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.85rem;
-      color: #334155;
-      margin-bottom: 14px;
-      word-break: break-all;
+    .row-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
     }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    @media (max-width: 640px) {
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
     }
-    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+    @media (max-width: 520px) {
+      .grid-2 { grid-template-columns: minmax(0, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 .field:last-child { grid-column: 1 / -1; }
+    }
+    .field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; min-width: 0; }
     .field label { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
     .field input, .field select {
-      padding: 10px 12px;
+      width: 100%;
+      min-width: 0;
+      padding: 10px 9px;
       border: 1px solid #cbd5e1;
       border-radius: 10px;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
+      transition: background 0.25s ease;
     }
 
     .alert-box {
       background: linear-gradient(135deg, var(--gold-bg), #fef3c7);
       border: 3px solid var(--gold);
       border-radius: 20px;
-      padding: 24px 20px;
+      padding: 22px 16px;
       text-align: center;
       margin-bottom: 12px;
       box-shadow: 0 12px 28px rgba(245, 158, 11, 0.22);
     }
     .alert-title {
       margin: 0 0 8px;
-      font-size: clamp(1.55rem, 4.2vw, 2.3rem);
+      font-size: clamp(1.45rem, 4.2vw, 2.2rem);
       font-weight: 900;
     }
-    .alert-sub { margin: 0 0 12px; color: #475569; font-weight: 600; }
+    .alert-sub { margin: 0 0 12px; color: #475569; font-weight: 600; font-size: 0.92rem; }
     .ratio-badge {
       display: inline-block;
+      max-width: 100%;
       background: var(--navy);
       color: #fbbf24;
-      padding: 8px 18px;
+      padding: 8px 16px;
       border-radius: 999px;
       font-weight: 800;
-      font-size: 1.08rem;
+      font-size: clamp(0.95rem, 2.8vw, 1.08rem);
       margin-bottom: 10px;
+      word-break: keep-all;
     }
-    .tie-meta { font-size: 0.86rem; color: #334155; font-weight: 700; }
+    .tie-meta { font-size: 0.84rem; color: #334155; font-weight: 700; }
     .sync-status {
       border-radius: 12px;
       padding: 10px 14px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       background: #f1f5f9;
       color: #334155;
     }
@@ -208,8 +214,8 @@
     .panel {
       border: 1px solid var(--line);
       border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
     }
     .panel-head {
       display: flex;
@@ -220,8 +226,8 @@
       margin-bottom: 12px;
     }
     .panel-head h3 { margin: 0; font-size: 1rem; }
-    .podium { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    @media (max-width: 560px) { .podium { grid-template-columns: 1fr; } }
+    .podium { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    @media (max-width: 560px) { .podium { grid-template-columns: minmax(0, 1fr); } }
     .podium-card {
       background: #f8fafc;
       border: 1px solid var(--line);
@@ -229,12 +235,31 @@
       padding: 12px 10px;
       text-align: center;
     }
-    .table-wrap { overflow-x: auto; margin-top: 12px; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-    th, td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: center; white-space: nowrap; }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin-top: 12px;
+    }
+    .table-wrap table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-size: clamp(0.72rem, 1.9vw, 0.84rem);
+    }
+    .table-wrap th, .table-wrap td {
+      padding: 6px 4px;
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+      line-height: 1.25;
+      word-break: break-all;
+    }
     th { color: var(--muted); background: #f8fafc; }
+    @media (max-width: 680px) {
+      .tb-col { display: none; }
+    }
     .footer {
-      padding: 10px 20px 18px;
+      padding: 10px 18px 18px;
       text-align: center;
       font-size: 0.8rem;
       color: var(--muted);
@@ -267,6 +292,7 @@
       background: #0f172a;
       margin-bottom: 10px;
     }
+    #modalQrLog { display: none; }
   </style>
 </head>
 <body>
@@ -283,16 +309,16 @@
     <!-- 1번째 화면 -->
     <section class="screen active" id="screen1">
       <div class="hero">
-        <div class="tag">체지방 제외 · 제지방 내 근육 비율 기준</div>
+        <div class="tag">체지방 제외 · 체중 대비 근육 비율 기준</div>
         <h1>2026년 칠성고등학교<br />솔찬제 근육왕 배틀</h1>
         <p>
           체중·제지방량·근육량 값을 바탕으로 단기간(11~12월) 운동 노력과
-          비만 학생 참여를 공정하게 반영해 학년별 1~3등 근육왕을 선발합니다.
+          참여를 공정하게 반영해 학년별 1~3등 근육왕을 선발합니다.
         </p>
         <div class="rule-box">
           <strong>순위 산출 기준</strong><br />
-          1. 기본 순위: <code>근육량 ÷ 제지방량 × 100</code> (제지방 내 근육 비율)<br />
-          2. 1차 타이브레이커: <code>근육량 ÷ 체중 × 100</code> (체중 대비 근육 비율)<br />
+          1. 기본 순위: <code>근육량 ÷ 체중 × 100</code> (체중 대비 근육 비율)<br />
+          2. 1차 타이브레이커: <code>근육량 ÷ 제지방량 × 100</code> (제지방 내 근육 비율)<br />
           3. 2차 타이브레이커: <code>근육량(kg)</code> 절대값
         </div>
         <button type="button" class="btn btn-primary" style="padding:15px 34px; font-size:1.1rem;" onclick="openScreen(2)">
@@ -323,10 +349,6 @@
         <button type="button" class="btn btn-soft" onclick="openScreen(1)">첫화면</button>
       </div>
 
-      <div class="qr-status" id="qrStatus">
-        [종이 QR 카메라 리딩창 열기]를 눌러 출력물 QR을 읽거나, 아래에 체중·제지방량·근육량을 직접 입력하세요.
-      </div>
-
       <div class="grid-2">
         <div class="field">
           <label>학년</label>
@@ -350,15 +372,15 @@
       <div class="grid-3">
         <div class="field">
           <label>체중 (kg)</label>
-          <input type="number" step="0.1" id="inWeight" placeholder="예: 68.2" />
+          <input type="number" step="0.1" id="inWeight" placeholder="68.2" />
         </div>
         <div class="field">
           <label>제지방량 (kg)</label>
-          <input type="number" step="0.1" id="inLbm" placeholder="예: 55.0" />
+          <input type="number" step="0.1" id="inLbm" placeholder="55.0" />
         </div>
         <div class="field">
           <label>근육량 (kg)</label>
-          <input type="number" step="0.1" id="inMuscle" placeholder="예: 33.4" />
+          <input type="number" step="0.1" id="inMuscle" placeholder="33.4" />
         </div>
       </div>
 
@@ -373,8 +395,8 @@
         <div style="font-size:2.3rem; margin-bottom:4px;">🏆</div>
         <h2 class="alert-title" id="alertTitle">( )학년 ( )번째 근육왕입니다.</h2>
         <div class="alert-sub" id="alertSub">측정 정보가 표시됩니다.</div>
-        <div class="ratio-badge" id="alertRatio">제지방 내 근육 비율 0.00%</div>
-        <div class="tie-meta" id="alertTieMeta">1차 TB: 0.00% · 2차 TB: 0.0kg</div>
+        <div class="ratio-badge" id="alertRatio">체중 대비 근육 비율 0.00%</div>
+        <div class="tie-meta" id="alertTieMeta">1차 TB(근육/제지방): 0.00% · 2차 TB(근육량): 0.0kg</div>
       </div>
 
       <div class="sync-status" id="syncStatus">Google 시트 전송 대기 중</div>
@@ -399,10 +421,10 @@
                 <th>이름</th>
                 <th>체중</th>
                 <th>제지방</th>
-                <th>근육량</th>
-                <th>기본비율(근육/제지방)</th>
-                <th>1차TB(근육/체중)</th>
-                <th>2차TB(근육kg)</th>
+                <th>근육</th>
+                <th>비율</th>
+                <th class="tb-col">1차TB</th>
+                <th class="tb-col">2차TB</th>
                 <th>삭제</th>
               </tr>
             </thead>
@@ -443,9 +465,7 @@
         </label>
       </div>
 
-      <div id="modalQrLog" style="font-size:0.82rem; color:#334155; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:9px 11px; margin-bottom:10px; word-break:break-all;">
-        카메라 준비 중...
-      </div>
+      <div id="modalQrLog"></div>
 
       <details style="font-size:0.82rem; color:#64748b;">
         <summary style="cursor:pointer; font-weight:700;">인식 원문 직접 붙여넣어 테스트</summary>
@@ -459,7 +479,7 @@
 
   <script>
     const APPS_SCRIPT_URL = '';
-    const STORAGE_KEY = 'solchanje_16th_muscle_king_final';
+    const STORAGE_KEY = 'solchanje_16th_muscle_king_mw_v1';
     const SCRIPT_URL_KEY = 'solchanje_apps_script_url';
 
     let records = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
@@ -509,14 +529,11 @@
     }
 
     function onModalQrDecoded(decodedText) {
-      document.getElementById('modalQrLog').textContent = '인식 성공: ' + decodedText;
       applyQrText(decodedText);
-      document.getElementById('qrStatus').textContent = 'QR 인식 완료: ' + decodedText;
-      setTimeout(() => closeQrModal(), 350);
+      setTimeout(() => closeQrModal(), 250);
     }
 
     async function restartModalScanner() {
-      const logEl = document.getElementById('modalQrLog');
       await stopModalScanner();
       if (!modalScanner) {
         modalScanner = new Html5Qrcode('modalQrReader', {
@@ -532,16 +549,13 @@
         },
         experimentalFeatures: { useBarCodeDetectorIfSupported: true }
       };
-      logEl.textContent = '후면 카메라 연결 중... (HTTPS 및 권한 허용 필요)';
       try {
         await modalScanner.start({ facingMode: { exact: 'environment' } }, config, onModalQrDecoded, () => {});
-        logEl.textContent = '후면 카메라 스캔 중입니다.';
       } catch (_) {
         try {
           await modalScanner.start({ facingMode: 'environment' }, config, onModalQrDecoded, () => {});
-          logEl.textContent = '카메라 스캔 중입니다.';
         } catch (err) {
-          logEl.textContent = '실시간 카메라 오류: ' + err + ' → [사진으로 읽기]를 이용해 주세요.';
+          alert('카메라를 열 수 없습니다. HTTPS 환경과 권한을 확인하고 [사진으로 읽기]를 이용해 주세요.');
         }
       }
     }
@@ -560,7 +574,7 @@
         const text = await modalScanner.scanFile(file, true);
         onModalQrDecoded(text);
       } catch (_) {
-        document.getElementById('modalQrLog').textContent = '사진에서 QR을 찾지 못했습니다. 원문을 붙여넣거나 직접 입력해 주세요.';
+        alert('사진에서 QR을 찾지 못했습니다. 아래에 직접 입력해 주세요.');
       }
       e.target.value = '';
     }
@@ -575,9 +589,8 @@
       try {
         const text = await tempScanner.scanFile(file, true);
         applyQrText(text);
-        document.getElementById('qrStatus').textContent = '사진 QR 인식 완료: ' + text;
       } catch (_) {
-        document.getElementById('qrStatus').textContent = '사진에서 QR을 찾지 못했습니다. 아래에 직접 입력해 주세요.';
+        alert('사진에서 QR을 찾지 못했습니다. 아래에 직접 입력해 주세요.');
       }
       e.target.value = '';
     }
@@ -588,27 +601,69 @@
       onModalQrDecoded(text);
     }
 
-    function applyQrText(text) {
-      const normalized = String(text).replace(/[|;\r\n]+/g, '&');
+    function applyQrText(rawText) {
+      const text = String(rawText || '').trim();
+      if (!text) return;
+
       let w = null, lbm = null, muscle = null;
+
+      if (text.startsWith('{') && text.endsWith('}')) {
+        try {
+          const obj = JSON.parse(text);
+          w = obj.weight ?? obj.WT ?? obj.wt ?? obj.체중 ?? null;
+          lbm = obj.ffm ?? obj.FFM ?? obj.lbm ?? obj.LBM ?? obj.제지방 ?? obj.제지방량 ?? null;
+          muscle = obj.smm ?? obj.SMM ?? obj.slm ?? obj.SLM ?? obj.muscle ?? obj.근육량 ?? obj.골격근량 ?? null;
+        } catch (_) {}
+      }
+
+      const normalized = text.replace(/[|;\r\n\t]+/g, '&');
       try {
         const queryPart = normalized.includes('?') ? normalized.split('?')[1] : normalized;
         const p = new URLSearchParams(queryPart);
-        w = p.get('WT') || p.get('wt') || p.get('weight') || p.get('W');
-        lbm = p.get('FFM') || p.get('LBM') || p.get('ffm') || p.get('lbm');
-        muscle = p.get('SMM') || p.get('SLM') || p.get('muscle');
+        w = w ?? p.get('WT') ?? p.get('wt') ?? p.get('weight') ?? p.get('W');
+        lbm = lbm ?? p.get('FFM') ?? p.get('LBM') ?? p.get('ffm') ?? p.get('lbm') ?? p.get('SLM');
+        muscle = muscle ?? p.get('SMM') ?? p.get('SLM') ?? p.get('smm') ?? p.get('muscle');
       } catch (_) {}
-      if (!w) w = (normalized.match(/(?:WT|Weight|체중)\s*[:=]\s*([0-9.]+)/i) || [])[1] || null;
-      if (!lbm) lbm = (normalized.match(/(?:FFM|LBM|제지방)\s*[:=]\s*([0-9.]+)/i) || [])[1] || null;
-      if (!muscle) muscle = (normalized.match(/(?:SMM|SLM|골격근|근육량)\s*[:=]\s*([0-9.]+)/i) || [])[1] || null;
-      if (w) document.getElementById('inWeight').value = w;
-      if (lbm) document.getElementById('inLbm').value = lbm;
-      if (muscle) document.getElementById('inMuscle').value = muscle;
+
+      const pickNum = (patterns) => {
+        for (const re of patterns) {
+          const m = normalized.match(re);
+          if (m && !Number.isNaN(parseFloat(m[1]))) return parseFloat(m[1]).toFixed(1);
+        }
+        return null;
+      };
+
+      if (w == null) w = pickNum([/(?:WT|Weight|체중)\s*[:=∕/]\s*([0-9]+(?:\.[0-9]+)?)/i]);
+      if (lbm == null) lbm = pickNum([/(?:FFM|LBM|제지방량?|제지방)\s*[:=∕/]\s*([0-9]+(?:\.[0-9]+)?)/i]);
+      if (muscle == null) muscle = pickNum([/(?:SMM|SLM|골격근량?|근육량?|근육)\s*[:=∕/]\s*([0-9]+(?:\.[0-9]+)?)/i]);
+
+      const setField = (id, val) => {
+        const el = document.getElementById(id);
+        if (!el || val == null || val === '') return;
+        el.value = String(val).replace(/[^0-9.]/g, '');
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+        el.style.background = '#eff6ff';
+        setTimeout(() => { el.style.background = ''; }, 900);
+      };
+
+      setField('inWeight', w);
+      setField('inLbm', lbm);
+      setField('inMuscle', muscle);
+
+      const nameEl = document.getElementById('inName');
+      if (nameEl && !nameEl.value.trim()) nameEl.focus();
+
+      if (w == null && lbm == null && muscle == null) {
+        alert('QR에 체중·제지방·근육 숫자가 없어 자동 입력되지 않았습니다. 결과지 QR이 조회용 링크인지 확인해 주세요.');
+      }
     }
 
+    // 기본 순위: (근육량 / 체중) * 100
+    // 1차 타이브레이커: (근육량 / 제지방량) * 100
+    // 2차 타이브레이커: 근육량(kg) 절대값
     function computeMetrics(weight, lbm, muscle) {
-      const baseRatio = Number(((muscle / lbm) * 100).toFixed(2));
-      const tb1Ratio = Number(((muscle / weight) * 100).toFixed(2));
+      const baseRatio = Number(((muscle / weight) * 100).toFixed(2));
+      const tb1Ratio = Number(((muscle / lbm) * 100).toFixed(2));
       const tb2Muscle = Number(muscle.toFixed(1));
       return { baseRatio, tb1Ratio, tb2Muscle };
     }
@@ -685,16 +740,15 @@
       document.getElementById('alertTitle').textContent = `${grade}학년 ${rank}번째 근육왕입니다.`;
       document.getElementById('alertSub').textContent =
         `${studentId} ${name} · 체중 ${weight.toFixed(1)}kg / 제지방 ${lbm.toFixed(1)}kg / 근육 ${muscle.toFixed(1)}kg`;
-      document.getElementById('alertRatio').textContent = `제지방 내 근육 비율 ${metrics.baseRatio.toFixed(2)}%`;
+      document.getElementById('alertRatio').textContent = `체중 대비 근육 비율 ${metrics.baseRatio.toFixed(2)}%`;
       document.getElementById('alertTieMeta').textContent =
-        `1차 TB(근육/체중): ${metrics.tb1Ratio.toFixed(2)}% · 2차 TB(근육량): ${metrics.tb2Muscle.toFixed(1)}kg`;
+        `1차 TB(근육/제지방): ${metrics.tb1Ratio.toFixed(2)}% · 2차 TB(근육량): ${metrics.tb2Muscle.toFixed(1)}kg`;
 
       document.getElementById('inId').value = '';
       document.getElementById('inName').value = '';
       document.getElementById('inWeight').value = '';
       document.getElementById('inLbm').value = '';
       document.getElementById('inMuscle').value = '';
-      document.getElementById('qrStatus').textContent = '등록 완료! 다음 체성분 분석지를 읽어주세요.';
 
       openScreen(3);
       await sendToGoogleSheet({ ...current, rank });
@@ -739,9 +793,9 @@
           <td>${r.lbm.toFixed(1)}</td>
           <td>${r.muscle.toFixed(1)}</td>
           <td><strong>${r.baseRatio.toFixed(2)}%</strong></td>
-          <td>${r.tb1Ratio.toFixed(2)}%</td>
-          <td>${r.tb2Muscle.toFixed(1)}kg</td>
-          <td><button type="button" class="btn btn-danger" style="padding:4px 8px; font-size:0.78rem;" onclick="removeRecord(${r.id})">삭제</button></td>
+          <td class="tb-col">${r.tb1Ratio.toFixed(2)}%</td>
+          <td class="tb-col">${r.tb2Muscle.toFixed(1)}kg</td>
+          <td><button type="button" class="btn btn-danger" style="padding:4px 7px; font-size:0.76rem;" onclick="removeRecord(${r.id})">삭제</button></td>
         </tr>
       `).join('');
     }
@@ -761,7 +815,7 @@
 
     function exportCsv() {
       if (!records.length) return alert('저장된 기록이 없습니다.');
-      const lines = ['학년,순위,학번,이름,체중(kg),제지방량(kg),근육량(kg),기본비율(근육/제지방%),1차TB(근육/체중%),2차TB(근육kg)'];
+      const lines = ['학년,순위,학번,이름,체중(kg),제지방량(kg),근육량(kg),기본비율(근육/체중%),1차TB(근육/제지방%),2차TB(근육kg)'];
       ['1', '2', '3'].forEach(g => {
         sortByRules(records.filter(r => r.grade === g)).forEach((r, i) => {
           lines.push(`${g},${i + 1},${r.studentId},${r.name},${r.weight},${r.lbm},${r.muscle},${r.baseRatio},${r.tb1Ratio},${r.tb2Muscle}`);
